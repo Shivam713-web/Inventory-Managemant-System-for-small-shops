@@ -1,0 +1,80 @@
+=================================================================
+    QUICK START - Inventory Management System (XAMPP)
+=================================================================
+
+STEP 1: INSTALL TO XAMPP
+-------------------------
+Option A: Run INSTALL.bat (double-click it)
+Option B: Manually copy "php_xampp" folder to:
+          C:\xampp\htdocs\inventory_management_system\php_xampp\
+
+
+STEP 2: START XAMPP SERVICES
+----------------------------
+1. Open XAMPP Control Panel
+2. Click START for:
+   - Apache (should turn green)
+   - MySQL (should turn green)
+
+
+STEP 3: CREATE DATABASE
+------------------------
+1. Open browser: http://localhost:8080/phpmyadmin
+2. Click "Import" tab at top
+3. Click "Choose File" button
+4. Select: C:\xampp\htdocs\inventory_management_system\php_xampp\db.sql
+5. Click "Go" button at bottom
+6. Wait for "Import has been successfully finished" message
+
+
+STEP 4: ACCESS APPLICATION
+---------------------------
+Open browser and go to:
+http://localhost:8080/inventory_management_system/php_xampp/views/login.php
+
+Default Login:
+  Username: admin
+  Password: admin123
+
+
+TROUBLESHOOTING
+---------------
+Problem: "404 Not Found"
+  Fix: Make sure folder is at C:\xampp\htdocs\inventory_management_system\php_xampp\
+
+Problem: "Database connection failed"
+  Fix: 
+    - Check MySQL is running (green in XAMPP)
+    - Check C:\xampp\htdocs\inventory_management_system\php_xampp\config.php
+    - Default: user=root, password=(empty)
+
+Problem: "White screen"
+  Fix: 
+    - Check Apache is running
+    - Open http://localhost:8080/inventory_management_system/php_xampp/config.php
+    - Should see JSON or blank (not error)
+
+Problem: CSS not loading
+  Fix: Check file exists: C:\xampp\htdocs\inventory_management_system\php_xampp\public\css\app.css
+
+Problem: Can't login
+  Fix: 
+    - Make sure database was imported
+    - Check in phpMyAdmin:
+      SELECT * FROM inventory_management_system.users;
+
+
+QUICK TEST URLS
+---------------
+http://localhost:8080              → XAMPP dashboard
+http://localhost:8080/inventory_management_system/php_xampp/         → IMS dashboard (redirects to login)
+http://localhost:8080/inventory_management_system/php_xampp/views/login.php  → Login page
+http://localhost:8080/phpmyadmin   → Database admin
+
+
+NEED MORE HELP?
+---------------
+See: START_HERE.md or SETUP_XAMPP.md
+
+=================================================================
+
